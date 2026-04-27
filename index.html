@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BACKGROUND ANIMADO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #6B46C1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .text-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 5em;
+            color: #FFFFFF;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            text-decoration: overline underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 8px;
+        }
+
+        p {
+            font-size: 2em;
+            color: #FFFFFF;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 10px 0 0 0;
+        }
+
+        .square {
+            position: absolute;
+            bottom: -50px;
+            width: 50px;
+            height: 50px;
+            background-color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            animation: floatAndSpin linear infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes floatAndSpin {
+            0% {
+                transform: translateY(0) rotateZ(0deg);
+                opacity: 1;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container">
+        <h1>BACKGROUND ANIMADO</h1>
+    </div>
+
+    <script>
+        let squareCount = 0;
+        const maxSquares = 12;
+
+        function createSquare() {
+            if (squareCount >= maxSquares) return;
+
+            const square = document.createElement('div');
+            square.classList.add('square');
+            squareCount++;
+            
+            // Posição aleatória horizontal
+            const randomLeft = Math.random() * window.innerWidth;
+            square.style.left = randomLeft + 'px';
+            
+            // Duração aleat��ria da animação velocidade padrão (8 a 15 segundos)
+            const randomDuration = Math.random() * 7 + 8;
+            square.style.animationDuration = randomDuration + 's';
+            
+            // Tamanho aleatório (30 a 80px)
+            const randomSize = Math.random() * 50 + 30;
+            square.style.width = randomSize + 'px';
+            square.style.height = randomSize + 'px';
+            
+            document.body.appendChild(square);
+            
+            // Remove o quadrado após a animação terminar
+            setTimeout(() => {
+                square.remove();
+                squareCount--;
+            }, randomDuration * 1000);
+        }
+
+        // Cria um novo quadrado a cada 500ms
+        setInterval(createSquare, 500);
+    </script>
+</body>
+</html>
